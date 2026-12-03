@@ -4,7 +4,9 @@ from app.restore_names import restore_names
 
 
 def test_should_set_first_name_when_it_is_none() -> None:
-    users = [{"first_name": None, "last_name": "Holy", "full_name": "Jack Holy"}]
+    users = [
+        {"first_name": None, "last_name": "Holy", "full_name": "Jack Holy"},
+    ]
 
     restore_names(users)
 
@@ -29,12 +31,18 @@ def test_should_restore_names_for_task_example() -> None:
 
     assert users == [
         {"first_name": "Jack", "last_name": "Holy", "full_name": "Jack Holy"},
-        {"first_name": "Mike", "last_name": "Adams", "full_name": "Mike Adams"},
+        {
+            "first_name": "Mike",
+            "last_name": "Adams",
+            "full_name": "Mike Adams",
+        },
     ]
 
 
 def test_should_not_change_first_name_when_it_already_exists() -> None:
-    users = [{"first_name": "Ann", "last_name": "Lee", "full_name": "Anna Lee"}]
+    users = [
+        {"first_name": "Ann", "last_name": "Lee", "full_name": "Anna Lee"},
+    ]
 
     restore_names(users)
 
