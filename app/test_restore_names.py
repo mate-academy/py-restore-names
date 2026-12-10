@@ -1,11 +1,8 @@
-import pytest
-from typing import List
-from app.restore_names import restore_names
+from app import restore_names
 
 
-@pytest.fixture()
-def get_users() -> List[dict]:
-    return [
+def test_restore_names() -> None:
+    users = [
         {
             "first_name": None,
             "last_name": "Holy",
@@ -15,11 +12,17 @@ def get_users() -> List[dict]:
             "last_name": "Adams",
             "full_name": "Mike Adams",
         },
+        {
+            "first_name": "Sam",
+            "last_name": "Brown",
+            "full_name": "Samuel Brown",
+        },
     ]
 
+    result = restore_names.restore_names(users)
 
-def test_restore_names(get_users: List[dict]) -> None:
-    assert restore_names(get_users) == [
+    assert result is None
+    assert users == [
         {
             "first_name": "Jack",
             "last_name": "Holy",
@@ -29,5 +32,10 @@ def test_restore_names(get_users: List[dict]) -> None:
             "first_name": "Mike",
             "last_name": "Adams",
             "full_name": "Mike Adams"
+        },
+        {
+            "first_name": "Sam",
+            "last_name": "Brown",
+            "full_name": "Samuel Brown",
         },
     ]
