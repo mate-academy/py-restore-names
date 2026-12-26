@@ -6,21 +6,21 @@ from app.restore_names import restore_names
 @pytest.fixture
 def users() -> list:
     return [
-        {"firstName": None, "lastName": "Holy", "fullName": "Jack Holy"},
-        {"firstName": None, "lastName": "Adams", "fullName": "Mike Adams"},
+        {"first_name": None, "full_name": "Jack Holy"},
+        {"full_name": "Mike Adams"},
+        {"first_name": "Anna", "full_name": "Anna Smith"},
     ]
 
 
 def test_restores_first_names(users: list) -> None:
     restore_names(users)
-    assert users[0]["firstName"] == "Jack"
-    assert users[1]["firstName"] == "Mike"
+    assert users[0]["first_name"] == "Jack"
+    assert users[1]["first_name"] == "Mike"
 
 
-def test_keeps_other_fields(users: list) -> None:
+def test_keeps_existing_first_name(users: list) -> None:
     restore_names(users)
-    assert users[0]["lastName"] == "Holy"
-    assert users[0]["fullName"] == "Jack Holy"
+    assert users[2]["first_name"] == "Anna"
 
 
 def test_empty_list() -> None:
