@@ -85,3 +85,17 @@ def test_restore_empty_users() -> None:
 
     assert restore_names(users) is None
     assert users == []
+
+
+def test_preserve_empty_first_name() -> None:
+    users = [
+        {
+            "first_name": "",
+            "last_name": "Smith",
+            "full_name": "John Smith",
+        },
+    ]
+
+    restore_names(users)
+
+    assert users[0]["first_name"] == ""
